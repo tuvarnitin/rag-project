@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: sansation-bold;
+  src: url(./assets/fonts/Sansation/Sansation-Bold.ttf);
+}
+
+@font-face {
+  font-family: sansation-regular;
+  src: url(./assets/fonts/Sansation/Sansation-Regular.ttf);
+}
+
+@font-face {
+  font-family: sansation-light;
+  src: url(./assets/fonts/Sansation/Sansation-Light.ttf);
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100dvh;
+  font-family: sansation-regular;
+}
+
+@theme {
+  /* Animation keyframes */
+  --animate-myspin: myspin 360s infinite linear;
+
+  @keyframes myspin {
+
+    0%,
+    {
+    transform: rotate(0deg)
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+--color-background : var(--color-zinc-900);
+--color-foreground:var(--color-zinc-100);
+}
+
+
+@layer base {
+
+  /* Base color */
+  html,
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+::-webkit-scrollbar {
+  scroll-behavior: smooth;
+}
