@@ -47,18 +47,15 @@ async def query_route(
     # CASE 2: File uploaded
     # -----------------------------
 
-    if filepath:
-        file_path = filepath
-
     if file:
         chatbot.reset_database(user_id)
         file_path, _ = upload_file_to_diskstorage(file)
 
-    # Process file immediately
-    if file_path.endswith(".pdf"):
-        chatbot.process_pdf(file_path, user_id)
-    elif file_path.endswith(".txt"):
-        chatbot.process_text_file(file_path, user_id)
+        # Process file immediately
+        if file_path.endswith(".pdf"):
+            chatbot.process_pdf(file_path, user_id)
+        elif file_path.endswith(".txt"):
+            chatbot.process_text_file(file_path, user_id)
 
     # If file only (no query)
     if not query:

@@ -24,6 +24,6 @@ def verify_password(password: str, hashed: str) -> bool:
 
 
 def create_token(user_id: str):
-    expire = datetime.utcnow() + timedelta(hours=2)
+    expire = datetime.utcnow() + timedelta(days=7)
     payload = {"sub": str(user_id), "exp": expire}
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
